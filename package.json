@@ -1,0 +1,11 @@
+{
+  "name": "clear-form",
+  "version": "1.0.0",
+  "description": "A contact form for a made-up bicycle shop that checks each field, shows each problem next to its field in words a screen reader reads out, and works with the keyboard alone.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "check": "node check.mjs"
+  }
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Write to Lakeside Cycles</title>
+  <meta name="description" content="Ask Lakeside Cycles about a repair, a booking or a bicycle in the shop. A made-up shop and a practice form that sends nothing.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the form</a>
+
+  <header class="site-head">
+    <p class="brand"><img src="favicon.svg" alt="" width="36" height="36"> Lakeside Cycles</p>
+  </header>
+
+  <main id="main" class="page">
+    <h1>Write to us</h1>
+    <p class="intro">A question about a repair, a booking or a bicycle in the shop? Write it here and we answer
+      within two working days. Lakeside Cycles is made up: this practice form sends nothing.</p>
+
+    <!-- The summary of problems: main.js fills the list and shows it when Send finds a problem, then moves
+         the focus here, so a screen reader reads it out. tabindex="-1" lets a script give it the focus. -->
+    <div id="error-summary" class="error-summary" tabindex="-1" hidden>
+      <h2 id="error-summary-title">There is a problem</h2>
+      <ul id="error-list"></ul>
+    </div>
+
+    <form id="contact" class="contact" novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <p class="error" id="name-error"></p>
+        <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <p class="hint" id="email-hint">We only use it to answer you.</p>
+        <p class="error" id="email-error"></p>
+        <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" required
+               aria-describedby="email-hint email-error">
+      </div>
+
+      <div class="field">
+        <label for="subject">What is it about?</label>
+        <p class="error" id="subject-error"></p>
+        <select id="subject" name="subject" required aria-describedby="subject-error">
+          <option value="">Choose one</option>
+          <option value="repair">A repair or a service</option>
+          <option value="booking">A booking</option>
+          <option value="shop">Something in the shop</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message">Your message</label>
+        <p class="hint" id="message-hint">At least 20 characters, at most 1000.</p>
+        <p class="error" id="message-error"></p>
+        <textarea id="message" name="message" rows="7" required
+                  aria-describedby="message-hint message-error message-count"></textarea>
+        <p class="count" id="message-count"></p>
+      </div>
+
+      <button type="submit">Send message</button>
+    </form>
+
+    <div id="sent" class="sent" tabindex="-1" hidden>
+      <h2>Thank you</h2>
+      <p id="sent-text"></p>
+      <button type="button" id="write-again" class="link-button">Write another message</button>
+    </div>
+
+    <p id="announce" class="visually-hidden" aria-live="polite"></p>
+  </main>
+
+  <footer class="site-foot">
+    <p>Lakeside Cycles, 3 Lake Road. A made-up shop for a practice form.</p>
+  </footer>
+
+  <p id="todo-note" class="todo-note" hidden></p>
+</body>
+</html>

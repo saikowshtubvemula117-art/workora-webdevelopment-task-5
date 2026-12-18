@@ -1,0 +1,245 @@
+/* style.css: the look of the Lakeside Cycles form. It is all written for you: this task is about the
+   HTML of the form and the JavaScript that checks it. The error look comes from aria-invalid="true",
+   the same attribute that tells screen readers the field is wrong. */
+
+:root {
+  --ink: #1c2b2a;
+  --muted: #4f605e;
+  --paper: #f6f3ec;
+  --card: #ffffff;
+  --line: #8a9a98;
+  --accent: #1f5f5b;
+  --accent-dark: #164643;
+  --focus: #f6c453;
+  --danger: #b3261e;
+  --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--accent-dark);
+}
+
+/* A focus look that shows on every background: a yellow ring with a dark line inside it. */
+a:focus-visible,
+button:focus-visible,
+input:focus,
+select:focus,
+textarea:focus,
+.error-summary:focus,
+.sent:focus {
+  outline: 4px solid var(--focus);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.site-head,
+.page,
+.site-foot {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+h1 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.6rem);
+  line-height: 1.1;
+}
+
+.intro {
+  margin: 0 0 1.75rem;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- the error summary */
+.error-summary {
+  margin-bottom: 1.75rem;
+  padding: 1rem 1.25rem;
+  border: 4px solid var(--danger);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.error-summary h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.error-summary ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.error-summary a {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- the fields */
+.field {
+  margin-bottom: 1.5rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 700;
+}
+
+.hint {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+}
+
+.error {
+  margin: 0.15rem 0 0;
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.error:empty {
+  display: none;
+}
+
+.field input,
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.55rem 0.7rem;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--danger);
+  border-width: 3px;
+}
+
+.field:has([aria-invalid="true"]) {
+  padding-left: 0.9rem;
+  border-left: 4px solid var(--danger);
+}
+
+.count {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.count[data-over="true"] {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.contact button[type="submit"] {
+  padding: 0.7rem 1.4rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact button[type="submit"]:hover {
+  background: var(--accent-dark);
+}
+
+/* ---------------------------------------------------------------- sent */
+.sent {
+  padding: 1.25rem;
+  border: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.sent h2 {
+  margin: 0 0 0.5rem;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-dark);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.site-foot {
+  padding-block: 2.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.todo-note {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: #1c2b2a;
+  color: #fff;
+}
